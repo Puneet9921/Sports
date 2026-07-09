@@ -1,0 +1,299 @@
+{% include 'cricket/admin_base.html' %}
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1>Players Management</h1>
+            <p>View and manage all players grouped by team</p>
+        </div>
+        
+        <div class="header-actions">
+            <div class="notifications">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">AS</div>
+                <div class="user-info">
+                    <div class="name">Admin User</div>
+                    <div class="role">Administrator</div>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Players Content -->
+    <div class="players-content">
+        <div class="section-header">
+            <h2>Players by Team</h2>
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Player
+            </a>
+        </div>
+        
+        {% if players_by_team %}
+            {% for team, players in players_by_team.items %}
+            <div class="team-section">
+                <div class="team-header">
+                    <div class="team-info">
+                        {% if team.logo %}
+                            <img src="{{ team.logo.url }}" alt="{{ team.name }} Logo" class="team-logo-sm">
+                        {% endif %}
+                        <h3>{{ team.name }}</h3>
+                        <span class="player-count">{{ players|length }} player{{ players|length|pluralize }}</span>
+                    </div>
+                    <div class="team-actions">
+                        <a href="#" class="btn btn-sm btn-outline">
+                            <i class="fas fa-plus"></i> Add Player
+                        </a>
+                        <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-edit"></i> Manage Team
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="players-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Player Name</th>
+                                <th>Role</th>
+                                <th>Matches</th>
+                                <th>Runs</th>
+                                <th>Wickets</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player in players %}
+                            <tr>
+                                <td>
+                                    <div class="player-info">
+                                        {% if player.photo %}
+                                            <img src="{{ player.photo.url }}" alt="{{ player.name }}" class="player-avatar">
+                                        {% else %}
+                                            <div class="player-avatar default-avatar">
+                                                {{ player.name|first|upper }}
+                                            </div>
+                                        {% endif %}
+                                        <span>{{ player.name }}</span>
+                                    </div>
+                                </td>
+                                <td>{{ player.role }}</td>
+                                <td>{{ player.matches_played|default:"0" }}</td>
+                                <td>{{ player.total_runs|default:"0" }}</td>
+                                <td>{{ player.total_wickets|default:"0" }}</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a href="#" class="btn-icon" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="#" class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="#" class="btn-icon danger" title="Delete">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-users empty-icon"></i>
+                <h3>No Players Available</h3>
+                <p>There are currently no players registered. Add your first player now.</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Player
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>Sports Scheduler Admin Dashboard &copy; 2023 | Designed for Tournament Management</p>
+    </div>
+</div>
+
+<style>
+    /* Players Specific Styles */
+    .players-content {
+        padding: 20px;
+    }
+    
+    .team-section {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+    
+    .team-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .team-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .team-logo-sm {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+    }
+    
+    .team-info h3 {
+        margin: 0;
+        font-size: 18px;
+        color: #333;
+    }
+    
+    .player-count {
+        background: #e9ecef;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        color: #6c757d;
+    }
+    
+    .team-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .players-table {
+        padding: 0;
+    }
+    
+    .players-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .players-table th {
+        background: #f8f9fa;
+        color: #495057;
+        font-weight: 600;
+        padding: 12px 20px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .players-table td {
+        padding: 12px 20px;
+        border-bottom: 1px solid #eee;
+        color: #495057;
+    }
+    
+    .players-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .players-table tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .player-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .player-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .default-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #3498db;
+        color: white;
+        font-weight: bold;
+    }
+    
+    .table-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .btn-icon {
+        color: #6c757d;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+    
+    .btn-icon:hover {
+        color: #3498db;
+    }
+    
+    .btn-icon.danger:hover {
+        color: #e74c3c;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .empty-icon {
+        font-size: 60px;
+        color: #d1d5db;
+        margin-bottom: 20px;
+    }
+    
+    .empty-state h3 {
+        margin: 10px 0;
+        color: #333;
+    }
+    
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+</style>
+
+<script>
+    // Toggle sidebar on mobile
+    document.querySelector('.header-title').addEventListener('click', function() {
+        const sidebar = document.querySelector('.sidebar');
+        if (window.innerWidth < 576) {
+            sidebar.style.width = sidebar.style.width === '260px' ? '0' : '260px';
+        }
+    });
+    
+    // Add hover effects to table rows
+    document.querySelectorAll('.players-table tr').forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = '#f8f9fa';
+        });
+        
+        row.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = '';
+        });
+    });
+</script>
+</body>
+</html>

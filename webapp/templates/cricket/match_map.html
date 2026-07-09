@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Match Map</title>
+  <meta charset="utf-8" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 600px; }
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-2xl font-bold mb-4">🏟️ Match Locations</h1>
+  <div id="map" class="rounded shadow"></div>
+
+  <script>
+    var map = L.map('map').setView([20.5937, 78.9629], 5);  // Center: India
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    {% for match in matches %}
+      L.marker([{{ match.lat }}, {{ match.lng }}]).addTo(map)
+        .bindPopup("<strong>{{ match.team1.name }} vs {{ match.team2.name }}</strong><br>{{ match.date|date:'M d, H:i' }}<br>{{ match.ground }}");
+    {% endfor %}
+  </script>
+</body>
+</html>

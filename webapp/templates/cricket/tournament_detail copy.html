@@ -1,0 +1,184 @@
+<!-- <<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ tournament.name }} - Knockout Bracket</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .team-list {
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .team-list h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 18px;
+      color: #333;
+    }
+    .team-list ul {
+      padding-left: 20px;
+    }
+    .team-list li {
+      margin-bottom: 5px;
+    }
+    .bracket-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 40px;
+      padding: 20px;
+    }
+    .round {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      position: relative;
+    }
+    .matchup {
+      background: #fff;
+      padding: 12px;
+      border: 2px solid #3498db;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 200px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    .team {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+    .team img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+    .vs {
+      font-size: 12px;
+      color: #888;
+    }
+    .score {
+      font-size: 13px;
+      color: #555;
+    }
+    .winner {
+      color: green;
+      font-weight: bold;
+    }
+    .line {
+      position: absolute;
+      width: 40px;
+      height: 2px;
+      background-color: #3498db;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .round:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -20px;
+      bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #3498db,
+        #3498db 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+  </style>
+</head>
+<body>
+<div style="text-align: right; margin-bottom: 10px;">
+  <button onclick="window.print()" style="
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+  ">
+      🖨️ Print / Save Bracket
+  </button>
+</div>
+
+<h2>{{ tournament.name }} - Knockout Bracket</h2>
+
+<!-- ✅ All Teams Participating -->
+<div class="team-list">
+  <h3>All Teams Participating</h3>
+  <ul>
+    {% for team in all_teams %}
+      <li>{{ team.name }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- Bracket Section -->
+<div class="bracket-container">
+  {% for round_num, match_list in rounds.items %}
+    {% if match_list %}
+      <div class="round">
+        <div style="font-weight:bold; text-align:center; margin-bottom:10px;">
+          {{ match_list.0.get_round_display }}
+        </div>
+        {% for match in match_list %}
+          <div class="matchup">
+            <!-- Team 1 -->
+            <div class="team {% if match.winner == match.team1 %}winner{% endif %}">
+              {% if match.team1.logo %}
+                <img src="{{ match.team1.logo.url }}" alt="{{ match.team1.name }}">
+              {% endif %}
+              {{ match.team1.name }}
+            </div>
+            <div class="score">{{ match.team1_score|default:"-" }}</div>
+
+            <div class="vs">vs</div>
+
+            <!-- Team 2 -->
+            <div class="team {% if match.winner == match.team2 %}winner{% endif %}">
+              {% if match.team2.logo %}
+                <img src="{{ match.team2.logo.url }}" alt="{{ match.team2.name }}">
+              {% endif %}
+              {{ match.team2.name }}
+            </div>
+            <div class="score">{{ match.team2_score|default:"-" }}</div>
+
+            {% if match.winner %}
+              <div style="margin-top: 10px; font-size: 12px; color: green;">
+                Winner: 🏆 {{ match.winner.name }}
+              </div>
+            {% endif %}
+            <div class="line"></div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+</body>
+</html> -->
+
+
+<h1>hi</h1>

@@ -1,0 +1,180 @@
+{% include 'cricket/admin_base.html' %}
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1>Admin Dashboard</h1>
+            <p>Manage your sports tournaments and teams</p>
+        </div>
+        
+        <div class="header-actions">
+            <div class="notifications">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">AS</div>
+                <div class="user-info">
+                    <div class="name">Admin User</div>
+                    <div class="role">Administrator</div>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard Stats -->
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <div class="stat-icon tournament-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+                <h3> {{ total_tournaments }}</h3>
+                <p>Total Tournaments</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon teams-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_teams }}</h3>
+                <p>Total Teams</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon players-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{total_players}}</h3>
+                <p>Total Players</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="section-header">
+            <h2>Quick Actions</h2>
+        </div>
+        
+        <div class="actions-grid">
+            <div class="action-card">
+                <i class="fas fa-plus-circle"></i>
+                <h3>Create Tournament</h3>
+            </div>
+            
+            <div class="action-card">
+                <i class="fas fa-users"></i>
+                <h3>Manage Teams</h3>
+            </div>
+            
+            <div class="action-card">
+                <i class="fas fa-user-plus"></i>
+                <h3>Add Player</h3>
+            </div>
+            
+            <div class="action-card">
+                <i class="fas fa-calendar-plus"></i>
+                <h3>Schedule Match</h3>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="recent-activity">
+        <div class="section-header">
+            <h2>Recent Activity</h2>
+            <a href="#">View All</a>
+        </div>
+        
+        <ul class="activity-list">
+            <li class="activity-item">
+                <div class="activity-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="activity-content">
+                    <h4>New players added</h4>
+                    <p>12 new players added to the Summer League tournament</p>
+                </div>
+                <div class="activity-time">2 hours ago</div>
+            </li>
+            
+            <li class="activity-item">
+                <div class="activity-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="activity-content">
+                    <h4>Tournament created</h4>
+                    <p>New "Summer Basketball Championship" tournament created</p>
+                </div>
+                <div class="activity-time">5 hours ago</div>
+            </li>
+            
+            <li class="activity-item">
+                <div class="activity-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="activity-content">
+                    <h4>Schedule updated</h4>
+                    <p>Match schedule for July has been published</p>
+                </div>
+                <div class="activity-time">Yesterday</div>
+            </li>
+            
+            <li class="activity-item">
+                <div class="activity-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="activity-content">
+                    <h4>New team registered</h4>
+                    <p>"Thunderbolts" team registered for the volleyball league</p>
+                </div>
+                <div class="activity-time">2 days ago</div>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>Sports Scheduler Admin Dashboard &copy; 2023 | Designed for Tournament Management</p>
+    </div>
+</div>
+
+<script>
+    // Toggle sidebar on mobile
+    document.querySelector('.header-title').addEventListener('click', function() {
+        const sidebar = document.querySelector('.sidebar');
+        if (window.innerWidth < 576) {
+            sidebar.style.width = sidebar.style.width === '260px' ? '0' : '260px';
+        }
+    });
+    
+    // Removed dynamic content update for players
+    // setInterval(() => {
+    //     const playersStat = document.querySelector('.players-icon').nextElementSibling.querySelector('h3');
+    //     const currentPlayers = parseInt(playersStat.textContent);
+    //     playersStat.textContent = currentPlayers + 1;
+    // }, 10000);
+    
+    // Add hover effects to action cards
+    document.querySelectorAll('.action-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('i');
+            icon.style.transform = 'scale(1.2)';
+            icon.style.transition = 'transform 0.3s';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('i');
+            icon.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ tournament.name }} - Knockout Bracket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --accent: #4895ef;
+      --danger: #f72585;
+      --success: #4cc9f0;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --white: #ffffff;
+      --gold: #ffd700;
+      --silver: #c0c0c0;
+      --bronze: #cd7f32;
+      --winner-green: #28a745;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #3a7bd5);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: var(--dark);
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    
+    .header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      padding: 30px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+      opacity: 0.1;
+    }
+    
+    .tournament-title {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .bracket-title {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: white;
+      border-bottom: 1px solid #e0e6ed;
+    }
+    
+    .print-btn {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    }
+    
+    .print-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.5);
+    }
+    
+    .tournament-info {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--gray);
+      align-items: center;
+    }
+    
+    .champion-box {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      margin: 20px 40px;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .champion-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--gold), var(--silver));
+    }
+    
+    .champion-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .champion-title i {
+      color: var(--gold);
+      font-size: 2.5rem;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    .champion-name {
+      font-size: 2.2rem;
+      color: var(--winner-green);
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .runner-up {
+      font-size: 1.5rem;
+      color: var(--silver);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .no-champion {
+      font-size: 1.5rem;
+      color: var(--gray);
+      font-style: italic;
+      padding: 20px;
+    }
+    
+    .bracket-container {
+      display: flex;
+      width: 100%;
+      padding: 40px 20px;
+      justify-content: center;
+      min-height: 600px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%23e9ecef" stroke-width="0.5"/></svg>');
+    }
+    
+    .bracket-inner {
+      display: flex;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      gap: 20px;
+      justify-content: center;
+    }
+    
+    .round {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+      min-width: 280px;
+    }
+    
+    .round-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      color: var(--secondary);
+      padding: 10px 20px;
+      background: linear-gradient(to right, rgba(67, 97, 238, 0.1), rgba(63, 55, 201, 0.1));
+      border-radius: 8px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .matchup {
+      background: white;
+      padding: 20px;
+      border: 2px solid #e0e6ed;
+      border-radius: 12px;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      position: relative;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+    
+    .matchup:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border-color: var(--accent);
+    }
+    
+    .team {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      font-weight: 600;
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    .team:hover {
+      background: #f8f9fa;
+    }
+    
+    .team-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    
+    .team-right {
+      font-weight: 700;
+      min-width: 30px;
+      text-align: center;
+    }
+    
+    .team img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e0e6ed;
+    }
+    
+    .vs {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin: 5px 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    
+    .winner {
+      background: rgba(40, 167, 69, 0.1);
+      border: 1px solid rgba(40, 167, 69, 0.3);
+      position: relative;
+    }
+    
+    .winner::after {
+      content: "🏆";
+      position: absolute;
+      right: 10px;
+    }
+    
+    .winner .team-right {
+      color: var(--winner-green);
+    }
+    
+    .bye {
+      color: #888;
+      font-style: italic;
+    }
+    
+    .match-winner {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: var(--winner-green);
+      font-weight: 600;
+      padding: 8px 12px;
+      background: rgba(40, 167, 69, 0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .line {
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      background-color: var(--primary);
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    
+    .round:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -10px;
+      bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--primary),
+        var(--primary) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      z-index: 1;
+    }
+    
+    .round:last-child .matchup {
+      border: 3px solid var(--gold);
+      background: linear-gradient(to bottom, white, #fff9e6);
+    }
+    
+    .round:nth-last-child(2) .matchup {
+      border: 2px solid var(--silver);
+      background: linear-gradient(to bottom, white, #f8f8f8);
+    }
+    
+    .round:nth-last-child(3) .matchup {
+      border: 2px solid var(--bronze);
+      background: linear-gradient(to bottom, white, #fcf4ed);
+    }
+    
+    .decorative {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .floating-trophy {
+      position: absolute;
+      font-size: 2rem;
+      color: rgba(255, 215, 0, 0.1);
+      animation: float 15s linear infinite;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100px) rotate(360deg); }
+    }
+    
+    @media print {
+      body {
+        background: white;
+        animation: none;
+      }
+      
+      .container {
+        box-shadow: none;
+      }
+      
+      .header {
+        background: var(--primary);
+      }
+      
+      .print-btn {
+        display: none;
+      }
+      
+      .line, .round:not(:last-child)::after {
+        display: block;
+      }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+      .bracket-inner {
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+      
+      .round {
+        max-width: 45%;
+        min-width: 300px;
+      }
+      
+      .round:not(:last-child)::after {
+        display: none;
+      }
+      
+      .line {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+      }
+      
+      .tournament-title {
+        font-size: 1.8rem;
+      }
+      
+      .bracket-title {
+        font-size: 1.2rem;
+      }
+      
+      .controls {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .champion-box {
+        margin: 15px;
+      }
+      
+      .champion-name {
+        font-size: 1.8rem;
+      }
+      
+      .runner-up {
+        font-size: 1.2rem;
+      }
+      
+      .bracket-container {
+        padding: 20px 10px;
+      }
+      
+      .bracket-inner {
+        gap: 20px;
+      }
+      
+      .round {
+        max-width: 100%;
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating trophies -->
+  <div class="decorative">
+    <div class="floating-trophy" style="left: 5%; animation-delay: 0s; animation-duration: 20s;">🏆</div>
+    <div class="floating-trophy" style="left: 20%; animation-delay: 3s; animation-duration: 22s;">🥇</div>
+    <div class="floating-trophy" style="left: 40%; animation-delay: 1s; animation-duration: 18s;">🏅</div>
+    <div class="floating-trophy" style="left: 60%; animation-delay: 4s; animation-duration: 25s;">🏆</div>
+    <div class="floating-trophy" style="left: 80%; animation-delay: 2s; animation-duration: 17s;">🥈</div>
+    <div class="floating-trophy" style="left: 95%; animation-delay: 5s; animation-duration: 23s;">🏅</div>
+  </div>
+  
+  <div class="container">
+    <div class="header">
+      <h1 class="tournament-title">{{ tournament.name }}</h1>
+      <div class="bracket-title">Knockout Bracket</div>
+    </div>
+    
+    <div class="controls">
+      <button onclick="window.print()" class="print-btn">
+        <i class="fas fa-print"></i> Print / Save Bracket
+      </button>
+      <div class="tournament-info">
+        <span><i class="fas fa-calendar-alt"></i> Start Date: {{ tournament.start_date }}</span>
+        <span><i class="fas fa-trophy"></i> Format: {{ tournament.format }}</span>
+      </div>
+    </div>
+    
+    <div class="champion-box">
+      {% if tournament.winner %}
+        <div class="champion-title">
+          <i class="fas fa-trophy"></i> Tournament Champion
+        </div>
+        <div class="champion-name">{{ tournament.winner.name }}</div>
+        {% if tournament.runner_up %}
+          <div class="runner-up">
+            <i class="fas fa-medal"></i> Runner-up: {{ tournament.runner_up.name }}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="no-champion">
+          <i class="fas fa-hourglass-half"></i> Champion not declared yet
+        </div>
+      {% endif %}
+    </div>
+    
+    <div class="bracket-container">
+      <div class="bracket-inner">
+        {% for round_num, match_list in rounds.items %}
+          {% if match_list %}
+          <div class="round">
+            <div class="round-title">
+              {% with round_num as r %}
+                {% if r == 0 %} Preliminary
+                {% elif r == 1 %} League
+                {% elif r == 2 %} Quarter Final
+                {% elif r == 3 %} Semi Final
+                {% elif r == 4 %} Final
+                {% else %}  {{ r }}
+                {% endif %}
+              {% endwith %}
+            </div>
+
+            {% for match in match_list %}
+              <div class="matchup">
+                <div class="team {% if match.winner == match.team1 %}winner{% endif %}">
+                  <div class="team-left">
+                    {% if match.team1.logo %}
+                      <img src="{{ match.team1.logo.url }}" alt="{{ match.team1.name }}">
+                    {% else %}
+                      <div style="width: 36px; height: 36px; border-radius: 50%; background: #e0e6ed; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-users"></i>
+                      </div>
+                    {% endif %}
+                    {{ match.team1.name }}
+                  </div>
+                  <div class="team-right">{{ match.team1_score|default:"-" }}</div>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="team {% if match.team2 and match.winner == match.team2 %}winner{% endif %}">
+                  <div class="team-left">
+                    {% if match.team2 %}
+                      {% if match.team2.logo %}
+                        <img src="{{ match.team2.logo.url }}" alt="{{ match.team2.name }}">
+                      {% else %}
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: #e0e6ed; display: flex; align-items: center; justify-content: center;">
+                          <i class="fas fa-users"></i>
+                        </div>
+                      {% endif %}
+                      {{ match.team2.name }}
+                    {% else %}
+                      <span class="bye">(Bye)</span>
+                    {% endif %}
+                  </div>
+                  <div class="team-right">
+                    {% if match.team2 %}
+                      {{ match.team2_score|default:"-" }}
+                    {% else %}
+                      -
+                    {% endif %}
+                  </div>
+                </div>
+
+                {% if not match.team2 %}
+                  <div class="vs">Auto Win</div>
+                {% endif %}
+
+                {% if match.winner %}
+                  <div class="match-winner">
+                    <i class="fas fa-crown"></i> Winner: {{ match.winner.name }}
+                  </div>
+                {% endif %}
+                <div class="line"></div>
+              </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add subtle animations to match cards when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      const matchups = document.querySelectorAll('.matchup');
+      matchups.forEach((match, index) => {
+        setTimeout(() => {
+          match.style.opacity = '1';
+          match.style.transform = 'translateY(0)';
+        }, index * 100);
+      });
+    });
+  </script>
+</body>
+</html>

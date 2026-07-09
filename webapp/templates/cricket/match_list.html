@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upcoming Matches</title>
+</head>
+<body>
+    <h1>📅 Upcoming Matches</h1>
+    <ul>
+        {% for match in matches %}
+            <li>{{ match.date|date:"M d, H:i" }} – {{ match.team1 }} vs {{ match.team2 }} ({{ match.tournament.name }})</li>
+        {% empty %}
+            <li>No matches scheduled.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="/">⬅ Back to tournaments</a></p>
+</body>
+</html>
